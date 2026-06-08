@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile Card Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>User Profile Card Generator</h1>
+
+<form method="POST">
+
+    <input type="text" name="name" placeholder="Enter Name" required>
+    <br><br>
+
+    <input type="email" name="email" placeholder="Enter Email" required>
+    <br><br>
+
+    <input type="text" name="phone" placeholder="Enter Phone Number" required>
+    <br><br>
+
+    <input type="text" name="profession" placeholder="Enter Profession" required>
+    <br><br>
+
+    <button type="submit">Generate Profile Card</button>
+
+</form>
+
+{% if profile %}
+
+<div class="card">
+
+    <h2>User Profile</h2>
+
+    <p><strong>Name:</strong> {{ profile.name }}</p>
+
+    <p><strong>Email:</strong> {{ profile.email }}</p>
+
+    <p><strong>Phone:</strong> {{ profile.phone }}</p>
+
+    <p><strong>Profession:</strong> {{ profile.profession }}</p>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>
